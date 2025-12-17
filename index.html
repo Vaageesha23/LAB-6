@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conditional Greeting — Experiment 6</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">Welcome — Make it Personal</h1>
+
+    <form id="greetForm" class="greet-form" aria-describedby="instructions">
+      <p id="instructions" class="instructions">
+        Enter your name and how you're feeling. We'll greet you depending on the time of day!
+      </p>
+
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" placeholder="e.g. Mahir" autocomplete="name" />
+
+      <label for="mood">How are you feeling?</label>
+      <div class="mood-row">
+        <select id="moodSelect" aria-label="Choose mood">
+          <option value="">Choose a mood (or type your own)</option>
+          <option value="happy">Happy</option>
+          <option value="excited">Excited</option>
+          <option value="tired">Tired</option>
+          <option value="sad">Sad</option>
+          <option value="curious">Curious</option>
+          <option value="neutral">Neutral</option>
+        </select>
+        <span class="or">or</span>
+        <input id="moodFree" type="text" placeholder="Type a mood (e.g. playful)" aria-label="Or type mood" />
+      </div>
+
+      <div class="actions">
+        <button id="greetBtn" type="submit" class="btn">Greet me</button>
+        <button id="resetBtn" type="button" class="btn ghost">Reset</button>
+      </div>
+    </form>
+
+    <section class="result" aria-live="polite" id="result">
+      <!-- JS inserts greeting card here -->
+      <div class="placeholder">
+        <p>Waiting for your name and mood…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+:root{
+  --bg: #C8A2C8;
+  --bg-gradient-top: #C8A2C8;      /* minty turquoise */
+  --bg-gradient-bottom: #C8A2C8;   /* soft aqua */
+
+  --card: #ffffff;
+  --muted: #c574ba;                /* teal-muted */
+  --accent: #823670;               /* deep bluish green */
+  --accent-2: #a16790;             /* turquoise button */
+
+  --happy: #d7fff5;
+  --sad: #05131b;
+  --tired: #220c45;
+  --excited: #d70d1b;
+  --curious: #1d4e35;
+  --neutral: #f1f9f9;
+
+  --max-width: 760px;
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(221, 99, 187, 0.12);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(
+    180deg,
+    var(--bg-gradient-top) 0%,
+    var(--bg-gradient-bottom) 100%
+  );
+  color:var(--accent);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+/* Container */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+  border: 1px solid #bb5797;
+}
+
+/* Title */
+.title{
+  margin:0 0 12px;
+  font-size:24px;
+  letter-spacing: -0.2px;
+  color: var(--accent);
+}
+
+/* Form */
+.greet-form{
+  display:grid;
+  gap:12px;
+  margin-bottom:18px;
+}
+.instructions{ margin:0 0 8px; color:var(--muted); font-size:14px; }
+
+/* Inputs */
+label{ 
+  font-size:14px; 
+  font-weight:600; 
+  display:block; 
+  margin-top:6px; 
+  color:var(--accent); 
+}
+
+input[type="text"], select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #b15795;
+  font-size:15px;
+  transition: all .18s ease;
+  background: #ffffff;
+  color: var(--accent);
+}
+
+input:focus, select:focus{
+  outline:none;
+  border-color:var(--accent-2);
+  box-shadow: 0 6px 18px rgba(188, 63, 150, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Mood row */
+.mood-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.mood-row .or{ color:var(--muted); font-size:13px; padding:0 6px; }
+
+/* Buttons */
+.actions{ display:flex; gap:10px; margin-top:6px; }
+
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--accent-2);
+  color:#8a427d;
+  transition: all .15s ease;
+}
+
+.btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(137, 29, 137, 0.26);
+}
+
+.btn.ghost{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid #de76d0;
+}
+
+.btn.ghost:hover{
+  background:#c963ac;
+}
+
+/* Result area */
+.result{
+  margin-top:18px;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* Placeholder */
+.placeholder{
+  color:var(--muted);
+  padding:18px;
+  border-radius:10px;
+  width:100%;
+  text-align:center;
+}
+
+/* Greeting card */
+.greeting-card{
+  width:100%;
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 10px 30px rgba(0, 70, 67, 0.12);
+  display:flex;
+  gap:14px;
+  align-items:center;
+  transform-origin:center;
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .3s ease;
+  opacity:0;
+  transform: translateY(14px) scale(.98);
+  background: #c475ac;
+  border: 1px solid #b287ae;
+}
+
+.greeting-card.show{
+  opacity:1;
+  transform: translateY(0) scale(1);
+}
+
+/* Mood badge */
+.mood-badge{
+  min-width:64px;
+  height:64px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  font-weight:800;
+  box-shadow: 0 6px 16px rgba(0, 70, 67, 0.15);
+}
+
+/* Message block */
+.greet-text h2{ margin:0; font-size:18px; color: var(--accent); }
+.greet-text p{ margin:6px 0 0; color:var(--muted); font-size:14px; }
+
+/* Time label */
+.small-label{ font-size:13px; color:var(--muted); }
+
+/* Badge animation */
+@keyframes badge-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.mood-badge.pulse{ animation: badge-pulse 1600ms ease-in-out infinite; }
+
+/* Responsive */
+@media (max-width:640px){
+  .greeting-card{ 
+    flex-direction:column; 
+    text-align:center; 
+    gap:10px;
+    padding:16px;
+  }
+  .mood-badge{ 
+    min-width:72px; 
+    height:72px; 
+    font-size:30px; 
+  }
+}
